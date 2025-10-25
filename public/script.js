@@ -29,10 +29,13 @@ function handleFileSelect(e) {
     const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
     
     if (!validExtensions.includes(fileExtension)) {
-        alert('Invalid file type. Please upload a ZIP, RAR, or APK file.');
+        showError('Invalid file type. Please upload a ZIP, RAR, or APK file.');
         fileInput.value = '';
         return;
     }
+    
+    // Clear any previous errors
+    hideError();
     
     selectedFile = file;
     displayFileInfo(file);
@@ -101,8 +104,41 @@ async function checkCopyright() {
         
     } catch (error) {
         console.error('Error:', error);
-        alert('Error uploading file. Please try again.');
-        resetForm();
+        showError('Error uploading file. Please try again.');
+        progressContainer.classList.add('hidden');
+        progressFill.style.width = '0%';
+        fileInfo.classList.remove('hidden');
+        checkBtn.disabled = false;
+    }
+}
+
+function showError(message) {
+    // Remove existing error if any
+    hideError();
+    
+    // Create error element
+    const errorDiv = document.createElement('div');
+    errorDiv.id = 'error-message';
+    errorDiv.className = 'error-message';
+    errorDiv.setAttribute('data-testid', 'text-error');
+    errorDiv.setAttribute('role', 'alert');
+    errorDiv.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>${message}</span>
+    `;
+    
+    // Insert after upload section
+    uploadSection.insertBefore(errorDiv, uploadSection.firstChild);
+}
+
+function hideError() {
+    const errorMsg = document.getElementById('error-message');
+    if (errorMsg) {
+        errorMsg.remove();
     }
 }
 
@@ -150,6 +186,9 @@ function resetForm() {
     progressContainer.classList.add('hidden');
     progressFill.style.width = '0%';
     checkBtn.disabled = true;
+    
+    // Clear errors
+    hideError();
     
     // Show upload section, hide result
     uploadSection.classList.remove('hidden');
