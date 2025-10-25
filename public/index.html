@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Game Copyright Checker - Protect Your Game Assets</title>
+    <meta name="description" content="Upload your game files and instantly check for potential copyright issues using AI-powered analysis. Supports ZIP, RAR, and APK formats.">
+    
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="title">AI Game Copyright Checker</h1>
+            <p class="subtitle">Upload your game file to check for potential copyright issues</p>
+            
+            <div id="upload-section" class="upload-section">
+                <div class="file-input-wrapper">
+                    <input 
+                        type="file" 
+                        id="file-input" 
+                        accept=".zip,.rar,.apk"
+                        data-testid="input-file"
+                    >
+                    <label for="file-input" class="file-input-label" data-testid="label-file-input">
+                        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span class="label-text">Choose a file or drag it here</span>
+                        <span class="label-subtext">Supports .zip, .rar, .apk files</span>
+                    </label>
+                </div>
+                
+                <div id="file-info" class="file-info hidden">
+                    <div class="file-details">
+                        <svg class="file-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                            <polyline points="13 2 13 9 20 9"></polyline>
+                        </svg>
+                        <div class="file-text">
+                            <p id="file-name" class="file-name" data-testid="text-filename">No file selected</p>
+                            <p id="file-size" class="file-size" data-testid="text-filesize">0 KB</p>
+                        </div>
+                    </div>
+                    <button id="remove-file" class="remove-btn" data-testid="button-remove-file" title="Remove file">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div id="progress-container" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p class="progress-text">Analyzing your game file...</p>
+                </div>
+                
+                <button id="check-btn" class="btn btn-primary" disabled data-testid="button-check">
+                    Check Copyright
+                </button>
+            </div>
+            
+            <div id="result-section" class="result-section hidden">
+                <div id="result-content" class="result-content">
+                    <!-- Result will be inserted here -->
+                </div>
+                <button id="reset-btn" class="btn btn-secondary" data-testid="button-reset">
+                    Check Another File
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
